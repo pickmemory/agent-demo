@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: consulting-agent
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/consulting_agent_dev
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  redis:
+    host: localhost
+    port: 6379
+
+server:
+  port: 8080
+
+agent:
+  plugin:
+    plugins-dir: ./plugins
+    security:
+      enabled: false
+      signature-verification: false
+
+  security:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+    com.example.agent: DEBUG

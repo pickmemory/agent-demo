@@ -1,0 +1,102 @@
+spring:
+  application:
+    name: consulting-agent
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/consulting_agent
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    timeout: 5000ms
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: gpt-4
+          temperature: 0.7
+
+server:
+  port: ${SERVER_PORT:8080}
+
+agent:
+  plugin:
+    plugins-dir: ${PLUGIN_DIR:./plugins}
+    security:
+      enabled: true
+      signature-verification: ${PLUGIN_SIGNATURE_VERIFICATION:false}
+      public-key: ${PLUGIN_PUBLIC_KEY:}
+
+  mcp:
+    timeout: 30s
+    protocols:
+      - http-sse
+      - stdio
+
+  security:
+    enabled: ${SECURITY_ENABLED:true}
+    api-key: ${API_KEY:}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      default:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+  timelimiter:
+    instances:
+      default:
+        timeout-duration: 30s
+        cancel-running-future: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  observations:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.example.agent: DEBUG
+    org.springframework.web: INFO
+    org.springframework.ai: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+springdoc:
+  api-docs:
+    path: /api/v1/docs
+  swagger-ui:
+    path: /api/v1/docs/swagger-ui.html
+    enabled: true

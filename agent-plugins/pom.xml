@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>consulting-agent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>agent-plugins</artifactId>
+    <packaging>pom</packaging>
+    <name>Agent Plugins</name>
+    <description>Medical business Skills as plugins</description>
+
+    <modules>
+        <module>skill-hospital</module>
+        <module>skill-doctor</module>
+        <module>skill-bill</module>
+        <module>skill-report</module>
+        <module>skill-record</module>
+        <module>skill-points</module>
+        <module>skill-archives</module>
+        <module>skill-queue</module>
+    </modules>
+
+    <dependencies>
+        <!-- Internal Modules -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>agent-core</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- PF4J -->
+        <dependency>
+            <groupId>org.pf4j</groupId>
+            <artifactId>pf4j</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

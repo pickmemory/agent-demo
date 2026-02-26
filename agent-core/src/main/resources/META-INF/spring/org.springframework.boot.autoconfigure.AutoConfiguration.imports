@@ -1,0 +1,3 @@
+com.example.agent.config.Pf4jConfig
+com.example.agent.config.Resilience4jConfig
+com.example.agent.config.AgentProperties
